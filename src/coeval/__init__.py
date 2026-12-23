@@ -13,7 +13,7 @@ Usage (Python):
     from coeval.llm import LLMConfig, create_llm_client
 
     llm = create_llm_client(
-        LLMConfig(api_base="http://shared-cluster-vm-026:9006/v1", model="your-model")
+        LLMConfig(api_base="http://localhost:9006/v1", model="your-model")
     )
     client = PassthroughClient(llm=llm)
     runner = EvalRunner(client=client)

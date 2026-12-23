@@ -25,7 +25,7 @@ class TestCreateLLMClient:
     def test_maps_config_onto_openai_like(self) -> None:
         llm = create_llm_client(
             LLMConfig(
-                api_base="http://shared-cluster-vm-026:9006/v1",
+                api_base="http://localhost:9006/v1",
                 model="my-model",
                 api_key="sk-test",
                 temperature=0.3,
@@ -33,7 +33,7 @@ class TestCreateLLMClient:
             )
         )
         assert llm.model == "my-model"
-        assert llm.api_base == "http://shared-cluster-vm-026:9006/v1"
+        assert llm.api_base == "http://localhost:9006/v1"
         assert llm.temperature == 0.3
         assert llm.max_tokens == 1234
 
