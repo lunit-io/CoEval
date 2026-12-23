@@ -103,7 +103,7 @@ mise run eval -- datasets=medqa
 mise run eval -- datasets=all
 
 # Custom endpoint (if not using mise run serve)
-mise run eval -- client.api_base=http://shared-cluster-vm-026:9006/v1 client.model=your-model datasets=all
+mise run eval -- client.api_base=http://localhost:9006/v1 client.model=your-model datasets=all
 ```
 
 
@@ -223,6 +223,9 @@ CoEval uses [Hydra](https://hydra.cc/) for composable configuration. Everything 
 | Variable | Description | Example |
 |----------|-------------|---------|
 | `OPENAI_API_KEY` | API key (model server + LLM-as-judge) | `sk-...` |
+| `CLIENT_API_BASE` | Model server endpoint (default: `http://localhost:9006/v1`) | `http://host:port/v1` |
+| `JUDGE_API_BASE` | Judge endpoint, required for the `deepseek-v4-pro`, `glm-5.2-fp8` and `gpt-5.6-sol` judges | `http://host:port/v1` |
+| `JUDGE_API_KEY` | Judge API key, required for the same judges (any non-empty value if the server has no authentication) | `sk-...` |
 
 ### CLI Overrides
 
@@ -237,7 +240,7 @@ mise run eval -- 'system_prompt="Answer concisely."'
 mise run eval -- datasets=healthbench_main datasets/metrics/judge@healthbench_judge=gpt-4.1
 
 # Point gpt-4.1 at a compatible endpoint instead of OpenAI
-OPENAI_API_BASE=http://shared-cluster-vm-026:9002/v1 \
+OPENAI_API_BASE=http://localhost:9002/v1 \
   mise run eval -- datasets=healthbench_main datasets/metrics/judge@healthbench_judge=gpt-4.1
 
 # Grade with gpt-5.6-sol through headless `codex exec` (codex-cli >= 0.146.0).
